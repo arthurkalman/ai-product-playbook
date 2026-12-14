@@ -84,9 +84,26 @@ class InstallerTests(unittest.TestCase):
         for item in ["methodology", "templates", "skills", "registry", "scripts"]:
             shutil.copytree(ROOT / item, src / item)
         shutil.copyfile(ROOT / "LICENSE", src / "LICENSE")
-        (src / "VERSION").write_text("1.1.0\n")
+        (src / "VERSION").write_text("9.9.9\n")
         self.invoke(script=src / "scripts/install.py")
-        self.assertEqual((self.codex / NAMES[0] / "references/VERSION").read_text(), "1.1.0\n")
+        self.assertEqual((self.codex / NAMES[0] / "references/VERSION").read_text(), "9.9.9\n")
+
+    def test_published_resources_can_be_rebuilt_and_checked(self):
+        src = self.root / "source"
+        for item in ["methodology", "templates", "skills", "registry", "scripts"]:
+            shutil.copytree(ROOT / item, src / item)
+        for item in ["LICENSE", "VERSION"]:
+            shutil.copyfile(ROOT / item, src / item)
+        validator = src / "scripts/validate.py"
+        self.invoke(mode="check", script=validator)
+        card = src / "methodology/stages/create/C0.md"
+        card.write_bytes(card.read_bytes() + b"\nChanged in test.\n")
+        self.invoke(mode="check", script=validator, fail=True)
+        self.invoke("--sync", mode="sync", script=src / "scripts/install.py")
+        self.invoke(mode="check", script=validator)
+        for name in NAMES:
+            copy = src / "skills" / name / "references" / card.relative_to(src)
+            self.assertEqual(copy.read_bytes(), card.read_bytes())
 
     def test_zip_is_self_contained(self):
         archive = self.root / "skills.zip"

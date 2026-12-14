@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bundle the two portable skills or install them into a project. No network."""
+"""Maintain portable skill folders, build a ZIP or manage legacy offline installs."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -14,22 +14,44 @@ HOSTS = {"claude": ".claude", "codex": ".agents"}
 STAMP = ".ai-product-playbook.sha256"
 
 
-def bundle(name, dest):
-    """Materialize shared sources only at distribution time."""
-    dest.mkdir()
-    for folder, target in [(ROOT / "skills" / name, dest)] + [
-        (ROOT / key, dest / "references" / key)
-        for key in ("methodology", "registry", "templates")
-    ]:
+def shared_files():
+    """Map skill-relative paths to the authoritative sources."""
+    files = {Path("LICENSE"): ROOT / "LICENSE", Path("references/VERSION"): ROOT / "VERSION"}
+    for key in ("methodology", "registry", "templates"):
+        folder = ROOT / key
         for path in sorted(folder.rglob("*")):
             if path.is_symlink():
                 raise ValueError(f"Unexpected source link at {path}")
             if path.is_file() and path.suffix in (".md", ".yaml"):
-                out = target / path.relative_to(folder)
-                out.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(path, out)
-    shutil.copyfile(ROOT / "VERSION", dest / "references" / "VERSION")
-    shutil.copyfile(ROOT / "LICENSE", dest / "LICENSE")
+                files[Path("references") / path.relative_to(ROOT)] = path
+    return files
+
+
+def sync_resources(dest, check=False):
+    files = shared_files()
+    if dest.is_symlink() or any(p.is_symlink() for p in dest.rglob("*")):
+        raise ValueError(f"Unexpected link in {dest}")
+    for path in (dest / "references").rglob("*"):
+        if path.is_file() and path.relative_to(dest) not in files:
+            raise ValueError(f"Review obsolete generated file {path}")
+    for rel, source in files.items():
+        out = dest / rel
+        if out.is_file() and out.read_bytes() == source.read_bytes():
+            continue
+        if check:
+            raise ValueError(f"Stale or missing {out}. Run python3 scripts/install.py --sync")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, out)
+
+
+def bundle(name, dest):
+    source = ROOT / "skills" / name
+    dest.mkdir()
+    for rel in ("SKILL.md", "agents/openai.yaml"):
+        out = dest / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / rel, out)
+    sync_resources(dest)
     (dest / STAMP).write_text(digest(dest) + "\n", encoding="ascii")
 
 
@@ -91,6 +113,7 @@ def apply(target, source, previous):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--sync", action="store_true", help="Refresh checked-in skill resources")
     mode.add_argument("--project", type=Path, help="Existing product directory")
     mode.add_argument("--user", action="store_true", help="Install for this user")
     mode.add_argument("--zip", type=Path, help="Create a portable skills archive")
@@ -98,8 +121,12 @@ def main():
     parser.add_argument("--uninstall", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    if args.zip and (args.uninstall or args.host != "both" or args.dry_run):
-        parser.error("--zip is a separate packaging action")
+    if (args.zip or args.sync) and (args.uninstall or args.host != "both" or args.dry_run):
+        parser.error("Use --zip or --sync on its own")
+    if args.sync:
+        for name in SKILLS:
+            sync_resources(ROOT / "skills" / name)
+        return
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
         if not args.uninstall:

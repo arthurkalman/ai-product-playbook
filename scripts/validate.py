@@ -4,6 +4,8 @@ from pathlib import Path
 import re
 import sys
 
+from install import sync_resources
+
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("Objective", "Prerequisites", "Capabilities", "Request", "Prompt",
           "Deliverables", "Validation", "Transition")
@@ -63,6 +65,7 @@ def validate(root=ROOT):
             require((workflow.parent / path).resolve() == stages.get(stage), f"Wrong target {stage}")
         all_ids.update(expected)
         skill = read(root / "skills" / name / "SKILL.md")
+        sync_resources(root / "skills" / name, check=True)
         require(skill.startswith(f"---\nname: {name}\ndescription: "), f"Skill metadata {name}")
         require(f"methodology/workflows/{name}.md" in skill, f"Missing route {name}")
     require(all_ids == stages.keys(), "Unrouted card")
