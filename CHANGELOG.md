@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 · 2026-12-14
+
+- Install either skill or both through `npx skills add arthurkalman/ai-product-playbook`.
+- Ship self-contained skill directories with their guides, templates, registry and license. A validation check detects drift from the shared sources.
+- Test file integrity, project lockfile selection and native discovery in Claude Code and Codex after npx installation.
+- Keep existing checkpoints, offline ZIPs and the legacy installer compatible. See [migration guidance](docs/installation.md#migrate-from-v100).
+
 ## 1.0.0 · 2026-12-14
 
 - Introduced product-create and product-rethink, 22 decision cards and eight templates.

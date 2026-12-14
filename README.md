@@ -9,18 +9,23 @@ Two portable skills for deciding what to build, challenging what already exists 
 
 Both paths share [nine delivery steps](methodology/workflows/product-create.md#shared-delivery) covering requirements, UX, UI, technical decisions, implementation, verification, release and learning. Stop at a recommendation or prototype when that is all you need.
 
-## Install into an existing product
+## Install
 
-From this checkout, using Python 3.9+ with no additional packages, replace the example path with the product directory.
+Run this in your product directory with Node.js and npx available. No Python or manual checkout is required.
 
 ```sh
-python3 scripts/install.py --project "/path/to/product" --dry-run
-python3 scripts/install.py --project "/path/to/product"
+npx skills add arthurkalman/ai-product-playbook
 ```
 
-Open that project in a fresh session. The default installs both skills for both hosts. Add `--host claude` or `--host codex` to select one. The installer uses local files only. It leaves product state, application files, settings and third-party integrations alone.
+Choose your skills and assistants in the prompts, or install both skills for Claude Code and Codex in this project with one command.
 
-[Installation, ZIP and removal](docs/installation.md) · [First session](docs/getting-started.md) · [Resume across assistants](docs/resuming-work.md)
+```sh
+npx skills add arthurkalman/ai-product-playbook --project -a claude-code -a codex -y
+```
+
+Open a fresh session in your product directory. Each skill includes its own guides, templates and tool registry. Integrations are optional. If you already installed v1.0.0, [review the migration steps](docs/installation.md#migrate-from-v100) before replacing the old folders.
+
+[Installation options](docs/installation.md) · [Offline ZIP](https://github.com/arthurkalman/ai-product-playbook/releases/latest) · [First session](docs/getting-started.md) · [Resume across assistants](docs/resuming-work.md)
 
 ## Try a cycle
 
@@ -60,11 +65,6 @@ No background process, remote account or third-party skill is needed to follow t
 
 ## Maintain
 
-Read [tool selection](docs/tool-selection.md), [customization](docs/customization.md), [contributing](CONTRIBUTING.md) and [release notes](CHANGELOG.md). Run locally from the repository root.
-
-```sh
-python3 scripts/validate.py
-python3 -m unittest discover -s tests -v
-```
+Read [tool selection](docs/tool-selection.md), [customization](docs/customization.md), [contributing and testing](CONTRIBUTING.md) and [release notes](CHANGELOG.md).
 
 [Apache License 2.0](LICENSE). Third-party integrations are referenced separately and retain their own licenses and terms.

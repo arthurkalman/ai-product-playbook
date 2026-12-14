@@ -12,11 +12,18 @@ Choose the smallest change that solves a demonstrated problem. Include a realist
 
 Use a distinct decision as the unit of a card. Include Objective, Prerequisites, Capabilities, Request, Prompt, Deliverables, Validation and Transition. Link only portable resources inside methodology, templates or registry. Update routes, examples and the validator's expected stage graph together. Preserve stable IDs or document how old checkpoints migrate.
 
-Edit `skills/` only when entry or routing behavior changes. Bundles are generated from shared sources. Rebuild them after changing any published resource.
+Edit each skill's SKILL.md and agents/openai.yaml directly when entry or routing behavior changes. Edit methodology, registry, templates, VERSION and LICENSE at the root. The copies under `skills/*/references/` and `skills/*/LICENSE` are generated and committed so that each skill installs independently through npx. Run the sync command below after any source change. If a source file was renamed or removed, review and remove only its obsolete generated copies.
+
+## Commit messages
+
+Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). Use an imperative summary and an optional scope, such as `feat(skills): bundle shared references`, `fix(registry): correct the fallback order`, `test(install): check host discovery` or `docs: explain migration`. Mark breaking changes with `!` and explain the migration in the commit body.
 
 ## Before submitting
 
+Maintainers use Python 3.9+ with the standard library for packaging and validation. Run from the repository root and include the refreshed skill folders in your change.
+
 ```sh
+python3 scripts/install.py --sync
 python3 scripts/validate.py
 python3 -m unittest discover -s tests -v
 ```
