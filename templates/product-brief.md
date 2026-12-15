@@ -4,7 +4,7 @@ Who is trying to do what, in which situation? What do they do today? Who benefit
 
 ## Mandate
 
-Requested endpoint, exclusions, constraints, protected behavior, authorized environments and deadline.
+Confirmed purpose in one sentence, depth of challenge allowed when rethinking an existing product, requested endpoint, exclusions, constraints, protected behavior, authorized environments and deadline.
 
 ## Value and reach
 

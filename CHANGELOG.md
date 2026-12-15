@@ -1,4 +1,8 @@
 # Changelog
+## 1.2.0 · 2026-12-15
+- R0 records the product's purpose in one sentence and how far the review may go, both confirmed by the accountable person.
+- R5 starts with the whole product: its current shape against at least two alternatives, judged against the confirmed purpose and the intended population.
+- The product brief and feature assessment templates carry these fields. Completed R0 and R5 checkpoints stay valid; reopen them only to add the missing purpose or whole-product comparison.
 
 ## 1.1.0 · 2026-12-14
 
