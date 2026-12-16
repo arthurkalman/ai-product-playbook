@@ -1,4 +1,12 @@
 # Changelog
+
+## 2.0.0 · 2026-12-16
+
+- **Breaking**: product-rethink gains R5, gaps and alternatives. 1.x R5 (functional challenge) becomes R6 and 1.x R6 (target and transition) becomes R7. R0 to R4 keep their IDs. A 1.x cycle closed at R5 has not run the new R5. See [stage mapping](methodology/workflow-state.md).
+- R0 lists the axes of a broad population and counts not having the product among the options. R2 always includes the critical journey of the confirmed purpose, and R4 cannot pass on a journey that was never replayed.
+- R4 fills an experience audit grid: every criterion on every screen in scope is passed, failed, untested or inapplicable, with evidence. New template `templates/experience-audit.md`.
+- R6 compares the whole product with at least two alternatives and with not having it, weighs all 7 options per capability with the reason each rejected option lost, and states its evidence status. A decision resting on code only cannot be a confident Keep.
+- Every hand-over starts with what the cycle did not do: untested dimensions, journeys not replayed, population axes not checked, gaps not searched and how thin the evidence is.
 ## 1.2.0 · 2026-12-15
 - R0 records the product's purpose in one sentence and how far the review may go, both confirmed by the accountable person.
 - R5 starts with the whole product: its current shape against at least two alternatives, judged against the confirmed purpose and the intended population.

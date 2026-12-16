@@ -56,7 +56,7 @@ def validate(root=ROOT):
 
     shared = [f"S{i}" for i in range(1, 10)]
     all_ids = set()
-    for name, prefix, count in [("product-create", "C", 6), ("product-rethink", "R", 7)]:
+    for name, prefix, count in [("product-create", "C", 6), ("product-rethink", "R", 8)]:
         workflow = method / "workflows" / (name + ".md")
         expected = [prefix + str(i) for i in range(count)] + shared
         pairs = re.findall(r"\[([CRS]\d+)\]\(([^)]+)\)", read(workflow))

@@ -13,7 +13,8 @@ Fictional example. The owner wants to remove an export because only two clicks w
 | R2 | B1. As an authorized clerk, select the previous month, export and compare period, columns and totals to a known synthetic fixture. Untested pending access. |
 | R3 | E1 reports clicks across all sessions. The number of eligible month-end closes and direct downloads is unknown. E2 reports a finance dependency. E3 is a support report of confusion. |
 | R4 | “Report” and “Export” do not reveal the output. Hypothesis of a labeling issue. Keyboard behavior, mobile layout and actual error rates remain untested. |
-| R5 | Keep F1, test clearer wording on F2, investigate F3. Stop after the recommendation. |
+| R5 | No missing capability found for the close. Alternatives: the stock report of the accounting tool, or a manual spreadsheet without the product. Neither keeps the month-end totals reproducible. |
+| R6 | Keep F1, test clearer wording on F2, investigate F3. Stop after the recommendation. |
 
 | ID | Proposed choice | Evidence | Risk | Next check |
 | --- | --- | --- | --- | --- |
@@ -27,7 +28,7 @@ See [the saved checkpoint](STATE.md). A new request accompanied by a closing rec
 
 | Card | Decision and check |
 | --- | --- |
-| R6 | Preserve the download URL, file shape, rights and shortcut. Change only the action labels behind a reversible setting. |
+| R7 | Preserve the download URL, file shape, rights and shortcut. Change only the action labels behind a reversible setting. |
 | S1 | A1. The clerk retrieves exactly the same columns and totals as B1. A viewer lacking permission cannot download. |
 | S2 | Month selection → view report or download CSV → explicit progress → completion or recoverable error. |
 | S3 | Compare “View report” and “Download May stock CSV” against the original. Alternate order, observe first choice and verify long translations. |

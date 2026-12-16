@@ -18,6 +18,10 @@ The **Request** line is a portable natural-language command. Append it to the ac
 - Write the smallest useful output to the named path relative to `.product/`, or link a better existing artifact. Use templates selectively. Keep implementation, automated tests and production documentation in their normal project locations.
 - Check **Validation**, then apply **Transition**. Record the outcome before advancing. Continue autonomously within the requested endpoint. Surface decisions with meaningful trade-offs, proposed action, evidence and consequences. Do not pause for ritual approvals.
 
+## Hand over
+
+Start with what the cycle did not do: untested dimensions, journeys not replayed, population axes not checked, gaps not searched and how thin the evidence is (number of users, days observed, independent review or not). Then give evidence, decisions, remaining risks and where to resume. A limit recorded only inside an artifact counts as hidden.
+
 ## Scale and repeat
 
 For a small reversible change, combine cards into one note with explicit gate outcomes. For larger products, work one journey at a time and repeat S5–S7 per increment. Split high-impact migrations by cohort. Reuse shared decisions. Stop at a justified no-build outcome, the requested endpoint, a real dependency or an authorization boundary.
