@@ -1,6 +1,6 @@
 ---
 workflow: product-rethink
-playbook_version: "2.0.0"
+playbook_version: "2.1.0"
 current_stage: R6
 status: complete
 endpoint: "Audit and recommendations"

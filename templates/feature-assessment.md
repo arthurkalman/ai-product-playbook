@@ -10,3 +10,10 @@ One row per inventory ID, then one per gap ID. Weigh Keep, Improve, Simplify, Me
 
 | ID and job | Evidence IDs and status | Decision and reason | Options rejected and why | Strongest case to keep it as is | Affected roles and dependencies | Cost of change, risk and reversal | Validation or owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+
+## Screens and components
+
+One row per screen in scope, then one per component family from the R4 inventory. Weigh the same 7 options against the declared principles and the purpose. A non-Keep names a concrete alternative; the 2 or 3 weakest screens link a mockup.
+
+| Screen or component | R4 issues and verdicts | Decision and reason | Alternative (what moves, merges, disappears, changes) | Options rejected and why | Mockup or reason for none |
+| --- | --- | --- | --- | --- | --- |

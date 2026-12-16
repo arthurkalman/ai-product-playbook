@@ -20,7 +20,7 @@ The **Request** line is a portable natural-language command. Append it to the ac
 
 ## Hand over
 
-Start with what the cycle did not do: untested dimensions, journeys not replayed, population axes not checked, gaps not searched and how thin the evidence is (number of users, days observed, independent review or not). Then give evidence, decisions, remaining risks and where to resume. A limit recorded only inside an artifact counts as hidden.
+Start with what the cycle did not do: untested dimensions, design dimensions not judged (composition, typography, color, components, fit with declared principles), journeys not replayed, population axes not checked, gaps not searched and how thin the evidence is (number of users, days observed, independent review or not). Then give evidence, decisions, remaining risks and where to resume. A limit recorded only inside an artifact counts as hidden.
 
 ## Scale and repeat
 

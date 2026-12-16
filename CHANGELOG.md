@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 · 2026-12-16
+
+- R4 judges the design itself: composition, typography, color and its meaning, the component inventory and fit with the principles and brand the product declares. The experience audit grid gains 4 design rows and sections for declared intent, component inventory and design dimensions judged. R4 runs the `design.critique` provider for findings only, or records why not and does the same review by hand.
+- R6 challenges every screen and component family with the same 7 options. A non-Keep names a concrete alternative, and the 2 or 3 weakest screens get a mockup. The feature assessment template gains a screens and components section.
+- An audit without design verdicts is called a conformance review; calling it a complete UI or UX audit fails the gate. The hand-over starts with the design dimensions not judged.
+- Completed 2.0 checkpoints stay valid. Reopen R4 to add the design rows, then R6 for screens and components, only when the design is in scope.
+
 ## 2.0.0 · 2026-12-16
 
 - **Breaking**: product-rethink gains R5, gaps and alternatives. 1.x R5 (functional challenge) becomes R6 and 1.x R6 (target and transition) becomes R7. R0 to R4 keep their IDs. A 1.x cycle closed at R5 has not run the new R5. See [stage mapping](methodology/workflow-state.md).

@@ -1,6 +1,6 @@
 # product-rethink
 
-Begin at R0 for an existing or newly started product. Work read-only through diagnosis. Challenge it on every side: existence, shape, each capability, gaps, experience and fit for the whole intended population. End an audit at R5 with findings, gaps and alternatives, include recommendations through R6 when requested, and plan a transition at R7 for approved changes.
+Begin at R0 for an existing or newly started product. Work read-only through diagnosis. Challenge it on every side: existence, shape, each capability, gaps, experience, design (composition, typography, color, components, fit with declared principles) and fit for the whole intended population. End an audit at R5 with findings, gaps and alternatives, include recommendations through R6 when requested, and plan a transition at R7 for approved changes.
 
 Use the [execution guide](../execution.md). For a direct request, append the ID and instruction to the workflow name. Reconcile prerequisites before jumping ahead. Each card includes a more detailed prompt, provider lookup, output, checks and return path.
 
@@ -10,7 +10,7 @@ Use the [execution guide](../execution.md). For a direct request, append the ID 
 | [R1](../stages/rethink/R1.md) | Functional inventory | Map jobs, roles and dependencies before judging the UI. |
 | [R2](../stages/rethink/R2.md) | Baseline | Record reproducible before scenarios. |
 | [R3](../stages/rethink/R3.md) | Usage research | Explain where users struggle and where they succeed. |
-| [R4](../stages/rethink/R4.md) | Experience audit | Audit the journey before suggesting visual changes. |
+| [R4](../stages/rethink/R4.md) | Experience audit | Audit the journey and the design before suggesting changes. |
 | [R5](../stages/rethink/R5.md) | Gaps and alternatives | Find what is missing and what else could do the job. |
 | [R6](../stages/rethink/R6.md) | Functional challenge | Challenge the value of each capability, including doing nothing. |
 | [R7](../stages/rethink/R7.md) | Target and transition | Map old jobs to the target and plan coexistence. |
